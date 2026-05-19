@@ -4,12 +4,21 @@ import { db } from '@/lib/db'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { firstName, lastName, phone, scope } = body
+    const { fullName, email, phone, address, scope, fileName } = body
 
     // Validation
-    if (!firstName || !lastName || !phone || !scope) {
+    if (!fullName || !email || !phone || !address || !scope) {
       return NextResponse.json(
-        { error: 'All fields are required.' },
+        { error: 'All required fields must be filled.' },
+        { status: 400 }
+      )
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+      return NextResponse.json(
+        { error: 'Please provide a valid corporate email.' },
         { status: 400 }
       )
     }
@@ -33,10 +42,12 @@ export async function POST(request: NextRequest) {
 
     const lead = await db.lead.create({
       data: {
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
         phone: phone.trim(),
+        address: address.trim(),
         scope: scope.trim(),
+        fileName: fileName || null,
       },
     })
 

@@ -1,46 +1,64 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Phone, ChevronRight, TreePine, Droplets, Leaf, Shield, ArrowRight, CheckCircle2, Sparkles, MapPin, Users, TrendingUp, Menu, X, Send } from 'lucide-react'
+import {
+  Phone, ChevronRight, TreePine, Droplets, Leaf, Shield, ArrowRight,
+  CheckCircle2, MapPin, Users, Menu, X, Send, Mail, Building2,
+  Truck, HardHat, Upload, FileText, ClipboardCheck, Recycle,
+  Eye, Sparkles
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
 
-/* ─── Animation Variants ─── */
+/* ══════════════════════════════════════════════
+   ANIMATION VARIANTS
+   ══════════════════════════════════════════════ */
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, delay: i * 0.15, ease: [0.25, 0.4, 0.25, 1] },
+    transition: { duration: 0.7, delay: i * 0.12, ease: [0.25, 0.4, 0.25, 1] },
   }),
 }
 
 const fadeIn = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 1, ease: 'easeOut' } },
+  visible: { opacity: 1, transition: { duration: 0.8, ease: 'easeOut' } },
 }
 
 const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 0, scale: 0.95 },
   visible: (i: number = 0) => ({
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, delay: i * 0.1, ease: [0.25, 0.4, 0.25, 1] },
+    transition: { duration: 0.5, delay: i * 0.1, ease: [0.25, 0.4, 0.25, 1] },
   }),
 }
 
 const staggerContainer = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
+  visible: { transition: { staggerChildren: 0.12 } },
 }
 
-/* ─── Section Wrapper with InView ─── */
+const slideInLeft = {
+  hidden: { opacity: 0, x: -40 },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.7, delay: i * 0.15, ease: [0.25, 0.4, 0.25, 1] },
+  }),
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATED SECTION WRAPPER
+   ══════════════════════════════════════════════ */
 function AnimatedSection({ children, className = '', id = '' }: { children: React.ReactNode; className?: string; id?: string }) {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const isInView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
     <motion.section
@@ -56,39 +74,48 @@ function AnimatedSection({ children, className = '', id = '' }: { children: Reac
   )
 }
 
-/* ─── Counter Animation ─── */
-function CounterNumber({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
-
-  useEffect(() => {
-    if (!isInView) return
-    let start = 0
-    const duration = 2000
-    const increment = target / (duration / 16)
-    const timer = setInterval(() => {
-      start += increment
-      if (start >= target) {
-        setCount(target)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(start))
-      }
-    }, 16)
-    return () => clearInterval(timer)
-  }, [isInView, target])
-
-  return <span ref={ref}>{prefix}{count}{suffix}</span>
+/* ══════════════════════════════════════════════
+   UTILITY BAR — Top thin strip
+   ══════════════════════════════════════════════ */
+function UtilityBar() {
+  return (
+    <div className="fixed top-0 left-0 right-0 z-[60] bg-[#0B0B0B] border-b border-white/[0.04]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-8 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <MapPin className="w-3 h-3 text-[#22C55E]" />
+            <span className="text-[10px] tracking-[0.25em] uppercase text-white/40 font-medium">
+              Serving OC and LA
+            </span>
+          </div>
+          <div className="w-[1px] h-3 bg-white/10" />
+          <div className="flex items-center gap-1.5">
+            <Shield className="w-3 h-3 text-white/25" />
+            <span className="text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium">
+              CA LIC. #984427
+            </span>
+          </div>
+        </div>
+        <div className="hidden sm:flex items-center gap-2">
+          <Phone className="w-3 h-3 text-white/30" />
+          <a href="tel:7147239477" className="text-[10px] tracking-[0.15em] text-white/40 hover:text-[#22C55E] transition-colors">
+            (714) 723-9477
+          </a>
+        </div>
+      </div>
+    </div>
+  )
 }
 
-/* ─── Navigation ─── */
+/* ══════════════════════════════════════════════
+   NAVIGATION — Glassmorphic sticky
+   ══════════════════════════════════════════════ */
 function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    const handleScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -104,48 +131,55 @@ function Navigation() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+        className={`fixed top-8 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass-nav shadow-[0_1px_0_rgba(0,0,0,0.06)]'
+            ? 'glass-dark border-b border-white/[0.04]'
             : 'bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+          <div className="flex items-center justify-between h-16 lg:h-[72px]">
             {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5">
+              <div className="relative">
                 <TreePine className="w-6 h-6 text-[#22C55E]" />
-                <span className="text-lg font-bold tracking-[0.15em] text-[#111]">
-                  ROOTS<span className="text-[#22C55E]">.</span>LANDCARE
-                </span>
+                <div className="absolute inset-0 w-6 h-6 text-[#22C55E] blur-sm opacity-40">
+                  <TreePine className="w-6 h-6" />
+                </div>
               </div>
-            </div>
+              <span className="text-[17px] font-bold tracking-[0.2em] text-white">
+                ROOTS<span className="text-[#22C55E]">.</span>LANDCARE
+              </span>
+            </button>
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-8">
-              <button onClick={() => scrollToSection('pillars')} className="text-xs tracking-[0.2em] uppercase text-[#555] hover:text-[#22C55E] transition-colors duration-300">
+              <button onClick={() => scrollToSection('services')} className="text-[11px] tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors duration-300">
                 Services
               </button>
-              <button onClick={() => scrollToSection('metrics')} className="text-xs tracking-[0.2em] uppercase text-[#555] hover:text-[#22C55E] transition-colors duration-300">
-                Excellence
+              <button onClick={() => scrollToSection('mission')} className="text-[11px] tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors duration-300">
+                Mission
               </button>
-              <button onClick={() => scrollToSection('contact')} className="text-xs tracking-[0.2em] uppercase text-[#555] hover:text-[#22C55E] transition-colors duration-300">
+              <button onClick={() => scrollToSection('contact')} className="text-[11px] tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors duration-300">
                 Contact
               </button>
+              <a href="tel:7147239477" className="text-[11px] tracking-[0.15em] uppercase text-white/30 hover:text-white/60 transition-colors flex items-center gap-1.5">
+                <Phone className="w-3 h-3" />
+                Call
+              </a>
               <Button
                 onClick={() => scrollToSection('contact')}
-                className="bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs tracking-[0.15em] uppercase rounded-full px-6 h-10 shadow-[0_0_20px_rgba(34,197,94,0.25)] hover:shadow-[0_0_30px_rgba(34,197,94,0.35)] transition-all duration-300"
+                className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-[11px] font-semibold tracking-[0.12em] uppercase rounded-full px-6 h-10 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:shadow-[0_0_36px_rgba(34,197,94,0.35)] transition-all duration-300"
               >
-                Schedule a Consult
+                Book a Consultation
               </Button>
             </div>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile Toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 text-[#333]"
+              className="md:hidden p-2 text-white/70"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -157,27 +191,33 @@ function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl pt-24 px-8 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl pt-28 px-8 md:hidden"
           >
-            <div className="flex flex-col gap-6">
-              <button onClick={() => scrollToSection('pillars')} className="text-left text-2xl font-light tracking-wide text-[#333]">Services</button>
-              <button onClick={() => scrollToSection('metrics')} className="text-left text-2xl font-light tracking-wide text-[#333]">Excellence</button>
-              <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-[#333]">Contact</button>
-              <div className="gold-line w-16 my-4" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="flex flex-col gap-8"
+            >
+              <button onClick={() => scrollToSection('services')} className="text-left text-2xl font-light tracking-wide text-white/80">Services</button>
+              <button onClick={() => scrollToSection('mission')} className="text-left text-2xl font-light tracking-wide text-white/80">Mission</button>
+              <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-white/80">Contact</button>
+              <div className="accent-line w-12 my-2" />
               <Button
                 onClick={() => scrollToSection('contact')}
-                className="bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm tracking-[0.15em] uppercase rounded-full px-8 h-12 w-full"
+                className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-sm font-semibold tracking-[0.12em] uppercase rounded-full px-8 h-12 w-full"
               >
-                Schedule a Consult
+                Book a Consultation
               </Button>
-              <div className="flex items-center gap-2 mt-4 text-[#888] text-sm">
+              <div className="flex items-center gap-3 mt-4 text-white/40 text-sm">
                 <Phone className="w-4 h-4" />
-                <span>714-723-9477</span>
+                <span>(714) 723-9477</span>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -185,103 +225,111 @@ function Navigation() {
   )
 }
 
-/* ─── Section 1: Cinematic Hero ─── */
+/* ══════════════════════════════════════════════
+   SECTION 1: CINEMATIC HERO
+   ══════════════════════════════════════════════ */
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#000]">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#000000] noise-overlay">
       {/* Background Image */}
       <div className="absolute inset-0">
         <div
           className="absolute inset-0 hero-image"
-          style={{ backgroundImage: 'url(/hero-landscape.png)' }}
+          style={{ backgroundImage: 'url(/hero-commercial.png)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/40" />
       </div>
 
-      {/* Subtle grid overlay */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
+      {/* Grid overlay */}
+      <div className="absolute inset-0 opacity-[0.02]" style={{
         backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)',
-        backgroundSize: '60px 60px',
+        backgroundSize: '80px 80px',
       }} />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-28">
         <div className="max-w-3xl">
           {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
             className="flex items-center gap-3 mb-8"
           >
-            <div className="w-8 h-[1px] bg-[#22C55E]" />
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#22C55E] font-medium">
-              Southern California&apos;s Premier Landcare
+            <div className="w-10 h-[1px] bg-[#22C55E]" />
+            <span className="text-[10px] tracking-[0.4em] uppercase text-[#22C55E] font-semibold">
+              Commercial Landcare Infrastructure
             </span>
           </motion.div>
 
-          {/* Main Headline */}
+          {/* Primary Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95] tracking-tight"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold text-white leading-[0.95] tracking-tight"
           >
-            Engineering
+            Modern landscapes,
             <br />
-            <span className="text-gradient-green">Living Art.</span>
+            <span className="text-gradient-green">rooted in care.</span>
+            <br />
+            <span className="text-white/30 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light">
+              We elevate first impressions.
+            </span>
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-8 text-base sm:text-lg text-white/60 max-w-lg leading-relaxed font-light"
+            transition={{ duration: 0.8, delay: 0.9 }}
+            className="mt-8 text-[15px] sm:text-base text-white/40 max-w-xl leading-[1.8] font-light"
           >
-            Transforming Southern California landscapes into appreciating assets through precision maintenance, sustainable practices, and relentless execution.
+            High-efficiency outdoor solutions, infrastructure maintenance, and sustainable landcare engineered specifically for commercial spaces, developers, and property managers.
           </motion.p>
 
-          {/* CTA Group */}
+          {/* Dual CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
+            transition={{ duration: 0.8, delay: 1.1 }}
             className="mt-10 flex flex-col sm:flex-row items-start gap-4"
           >
             <Button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm tracking-[0.12em] uppercase rounded-full px-8 h-14 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.4)] transition-all duration-500 group"
+              className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-sm font-semibold tracking-[0.1em] uppercase rounded-full px-8 h-14 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.4)] transition-all duration-500 group"
             >
-              Schedule a Consult
+              Book a Consultation
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button
-              variant="outline"
-              className="border-white/20 text-white/80 hover:bg-white/10 hover:text-white text-sm tracking-[0.12em] uppercase rounded-full px-6 h-14 backdrop-blur-sm"
-              onClick={() => document.getElementById('pillars')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Explore Services
-            </Button>
+            <a href="tel:7147239477">
+              <Button
+                variant="outline"
+                className="border-white/15 text-white/70 hover:bg-white/5 hover:text-white hover:border-white/25 text-sm tracking-[0.1em] uppercase rounded-full px-7 h-14 backdrop-blur-sm transition-all duration-300"
+              >
+                <Phone className="mr-2 w-4 h-4" />
+                Call (714) 723-9477
+              </Button>
+            </a>
           </motion.div>
 
-          {/* Trust Badge */}
+          {/* Trust Indicators */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.4 }}
-            className="mt-10 flex items-center gap-4"
+            transition={{ duration: 1, delay: 1.5 }}
+            className="mt-12 flex items-center gap-6"
           >
-            <div className="float-badge flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-4 py-2">
-              <Shield className="w-3.5 h-3.5 text-[#D4A843]" />
-              <span className="text-[10px] tracking-[0.2em] uppercase text-white/70 font-medium">
-                CA LIC # 984427
+            <div className="float-badge flex items-center gap-2 bg-white/[0.04] backdrop-blur-md border border-white/[0.06] rounded-full px-4 py-2">
+              <Shield className="w-3 h-3 text-white/30" />
+              <span className="text-[9px] tracking-[0.25em] uppercase text-white/40 font-medium">
+                CA LIC. #984427
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-              <span className="text-[10px] tracking-[0.15em] uppercase text-white/40">Serving SoCal</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-[#22C55E] pulse-ring" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-white/25">OC & LA Coverage</span>
             </div>
           </motion.div>
         </div>
@@ -291,118 +339,134 @@ function HeroSection() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ delay: 2.2 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="text-[9px] tracking-[0.3em] uppercase text-white/30">Scroll</span>
+        <span className="text-[8px] tracking-[0.4em] uppercase text-white/20">Scroll</span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-[1px] h-8 bg-gradient-to-b from-white/30 to-transparent"
+          className="w-[1px] h-6 bg-gradient-to-b from-white/20 to-transparent"
         />
       </motion.div>
     </section>
   )
 }
 
-/* ─── Section 2: Core Pillars ─── */
-const pillars = [
+/* ══════════════════════════════════════════════
+   SECTION 2: COMMERCIAL ASSET INFRASTRUCTURE
+   ══════════════════════════════════════════════ */
+const services = [
   {
-    icon: Leaf,
-    title: 'Landscape Architecture & Cultivation',
-    subtitle: 'Precision Structural Maintenance',
-    description: 'Meticulous seasonal programs that elevate every blade, hedge, and hardscape into a cohesive living composition.',
-    image: '/pillar-landscape.png',
-    accent: '#22C55E',
+    icon: ClipboardCheck,
+    number: '01',
+    title: 'Commercial Landscape Maintenance',
+    features: [
+      'Precision Lawn, Turf, & Groundcover Care',
+      'Advanced Field Rotation Mapping',
+      'Irrigation Auditing, Water Conservation, & Recycled Water Compliance',
+    ],
+    image: '/service-maintenance.png',
   },
   {
-    icon: Sparkles,
-    title: 'Plant Health & Bio-Management',
-    subtitle: 'Soil-to-Canopy Wellness Systems',
-    description: 'Integrated pest management and biological soil programs that build resilience from the root zone upward.',
-    image: '/pillar-plant-health.png',
-    accent: '#D4A843',
+    icon: Truck,
+    number: '02',
+    title: 'Day Porting & Logistics',
+    features: [
+      'Daily Litter & Graffiti Removal',
+      'Bulk Trash Hauling',
+      'Proactive Property Monitoring & Instant Issue Reporting',
+    ],
+    image: '/service-dayporting.png',
   },
   {
-    icon: Droplets,
-    title: 'Smart Water Engineering',
-    subtitle: 'Sustainable Irrigation & Lower Footprints',
-    description: 'Sensor-driven irrigation design and water audits that cut utility costs while preserving lush vitality.',
-    image: '/pillar-water.png',
-    accent: '#22C55E',
-  },
-  {
-    icon: TreePine,
-    title: 'Arboriculture Logistics',
-    subtitle: 'Specialized Tree Care & Hazard Mitigation',
-    description: 'Certified arborist assessments, structural pruning, and proactive hazard mitigation for total canopy stewardship.',
-    image: '/pillar-arboriculture.png',
-    accent: '#D4A843',
+    icon: HardHat,
+    number: '03',
+    title: 'Landscape Construction & Architecture',
+    features: [
+      'High-End Design & Phase Planning',
+      'Full-Scale Landscape/Irrigation Renovations',
+      'Premium Hardscape Installation',
+    ],
+    image: '/service-construction.png',
   },
 ]
 
-function PillarsSection() {
+function ServicesSection() {
   return (
-    <AnimatedSection id="pillars" className="py-24 lg:py-32 bg-white">
+    <AnimatedSection id="services" className="py-24 lg:py-36 bg-[#000000] relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl mb-20">
-          <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-[1px] bg-[#D4A843]" />
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#D4A843] font-medium">
-              Core Pillars
-            </span>
-          </motion.div>
-          <motion.h2 variants={fadeUp} custom={1} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#111] leading-[1.05] tracking-tight">
-            Four disciplines.
-            <br />
-            <span className="text-[#999]">One standard.</span>
-          </motion.h2>
-          <motion.p variants={fadeUp} custom={2} className="mt-6 text-[#777] text-base leading-relaxed max-w-md">
-            Every service we deliver is engineered to shift your landscape from a cost-center to an appreciating asset.
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-20">
+          <div className="max-w-xl">
+            <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-[1px] bg-[#22C55E]" />
+              <span className="text-[10px] tracking-[0.4em] uppercase text-[#22C55E] font-semibold">
+                Commercial Asset Infrastructure
+              </span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} custom={1} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight">
+              Three divisions.
+              <br />
+              <span className="text-white/20">One operation.</span>
+            </motion.h2>
+          </div>
+          <motion.p variants={fadeUp} custom={2} className="text-sm text-white/30 max-w-sm leading-relaxed lg:text-right">
+            Every service line is engineered to protect, enhance, and appreciate your commercial property assets.
           </motion.p>
         </div>
 
-        {/* Pillar Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {pillars.map((pillar, i) => (
+        {/* Service Cards — Asymmetric Layout */}
+        <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-6">
+          {services.map((service, i) => (
             <motion.div
-              key={pillar.title}
-              variants={scaleIn}
+              key={service.number}
+              variants={fadeUp}
               custom={i}
-              className="pillar-card group relative bg-white border border-[#eee] rounded-2xl overflow-hidden"
+              className={`service-card group relative glass-card glass-card-hover rounded-2xl overflow-hidden ${
+                i === 1 ? 'lg:mt-16' : ''
+              }`}
             >
               {/* Image */}
-              <div className="relative h-56 sm:h-64 overflow-hidden">
+              <div className="relative h-48 lg:h-56 overflow-hidden">
                 <img
-                  src={pillar.image}
-                  alt={pillar.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 group-hover:opacity-80"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
-                {/* Floating Icon */}
-                <div
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: `${pillar.accent}15` }}
-                >
-                  <pillar.icon className="w-5 h-5" style={{ color: pillar.accent }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/60 to-transparent" />
+                {/* Number + Icon overlay */}
+                <div className="absolute top-5 left-5 flex items-center gap-3">
+                  <span className="text-3xl font-bold text-white/10">{service.number}</span>
+                </div>
+                <div className="absolute top-5 right-5">
+                  <div className="w-9 h-9 rounded-lg bg-[#22C55E]/10 flex items-center justify-center">
+                    <service.icon className="w-4 h-4 text-[#22C55E]" />
+                  </div>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-6 lg:p-8">
-                <span className="text-[10px] tracking-[0.25em] uppercase font-medium" style={{ color: pillar.accent }}>
-                  {pillar.subtitle}
-                </span>
-                <h3 className="mt-2 text-xl font-semibold text-[#111] leading-snug">
-                  {pillar.title}
+                <h3 className="text-lg font-semibold text-white leading-snug">
+                  {service.title}
                 </h3>
-                <p className="mt-3 text-sm text-[#888] leading-relaxed">
-                  {pillar.description}
-                </p>
-                <div className="mt-5 flex items-center gap-2 text-xs tracking-[0.15em] uppercase font-medium group-hover:gap-3 transition-all duration-300" style={{ color: pillar.accent }}>
-                  <span>Learn More</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                <div className="mt-5 space-y-3">
+                  {service.features.map((feature, fi) => (
+                    <div key={fi} className="flex items-start gap-3">
+                      <div className="w-1 h-1 rounded-full bg-[#22C55E] mt-2 shrink-0" />
+                      <span className="text-[13px] text-white/40 leading-relaxed">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 pt-5 border-t border-white/[0.04]">
+                  <button
+                    onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-semibold text-white/30 group-hover:text-[#22C55E] transition-all duration-300 group-hover:gap-3"
+                  >
+                    <span>Request Service</span>
+                    <ChevronRight className="w-3 h-3" />
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -413,118 +477,105 @@ function PillarsSection() {
   )
 }
 
-/* ─── Section 3: Transformation Metrics ─── */
-const metrics = [
-  {
-    icon: Users,
-    label: 'People First',
-    title: 'Trust-Driven Property Partnerships',
-    description: 'Every relationship begins with radical transparency. We treat your property as our own—because your landscape is our reputation.',
-    stat: { value: 98, suffix: '%', label: 'Client Retention' },
-    accent: '#22C55E',
-  },
-  {
-    icon: Leaf,
-    label: 'Environmental Performance',
-    title: 'Biodiversity Meets Luxury Design',
-    description: 'Sustainable isn\'t a buzzword—it\'s our operating system. Native plant integration, water conservation, and carbon-positive practices built into every plan.',
-    stat: { value: 40, suffix: '%', label: 'Water Savings Avg' },
-    accent: '#D4A843',
-  },
-  {
-    icon: TrendingUp,
-    label: 'Continuous Improvement',
-    title: 'Kaizen-Based Execution Workflows',
-    description: 'Inspired by Japanese continuous improvement philosophy, every property receives iterative refinement—no detail is too small, no season too routine.',
-    stat: { value: 12, suffix: '+', label: 'Annual Property Audits' },
-    accent: '#22C55E',
-  },
-]
-
-function MetricsSection() {
+/* ══════════════════════════════════════════════
+   SECTION 3: THE MISSION & NARRATIVE
+   ══════════════════════════════════════════════ */
+function MissionSection() {
   return (
-    <AnimatedSection id="metrics" className="py-24 lg:py-32 bg-[#FAFAFA]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-20">
-          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mb-6">
+    <AnimatedSection id="mission" className="py-24 lg:py-36 bg-[#0B0B0B] relative noise-overlay">
+      {/* Subtle vertical accent */}
+      <div className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/[0.02] hidden lg:block" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Section Marker */}
+          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mb-16">
             <div className="w-8 h-[1px] bg-[#22C55E]" />
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#22C55E] font-medium">
-              Commitment to Excellence
+            <span className="text-[10px] tracking-[0.4em] uppercase text-[#22C55E] font-semibold">
+              Our Mission
             </span>
             <div className="w-8 h-[1px] bg-[#22C55E]" />
           </motion.div>
-          <motion.h2 variants={fadeUp} custom={1} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#111] leading-[1.05] tracking-tight">
-            The Transformation
-            <br />
-            <span className="text-gradient-gold">Framework.</span>
-          </motion.h2>
-        </div>
 
-        {/* Metrics Cards - Asymmetric Layout */}
-        <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8">
-          {metrics.map((metric, i) => (
-            <motion.div
-              key={metric.label}
-              variants={fadeUp}
-              custom={i}
-              className={`group relative bg-white rounded-2xl border border-[#eee] p-8 lg:p-10 transition-all duration-500 hover:border-transparent hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] ${
-                i === 1 ? 'lg:mt-12' : ''
-              }`}
-            >
-              {/* Top accent line */}
-              <div className="absolute top-0 left-8 right-8 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: metric.accent }} />
+          {/* Core Statement — Massive typography */}
+          <motion.div variants={fadeUp} custom={1} className="space-y-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+              We don&apos;t just manage landscapes—
+            </h2>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
+              <span className="text-gradient-green">we preserve commercial assets.</span>
+            </h2>
+          </motion.div>
 
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style={{ backgroundColor: `${metric.accent}10` }}>
-                <metric.icon className="w-6 h-6" style={{ color: metric.accent }} />
-              </div>
+          {/* Narrative body */}
+          <motion.p variants={fadeUp} custom={2} className="mt-10 text-base sm:text-lg text-white/30 leading-[1.9] max-w-2xl">
+            We partner with you to deliver clean, consistent, and sustainable outdoor environments that make a lasting impression on your tenants, clients, and assets.
+          </motion.p>
 
-              {/* Label */}
-              <span className="text-[10px] tracking-[0.3em] uppercase font-semibold" style={{ color: metric.accent }}>
-                {metric.label}
-              </span>
+          <motion.p variants={fadeUp} custom={3} className="mt-6 text-base sm:text-lg text-white/30 leading-[1.9] max-w-2xl">
+            Great businesses grow from the ground up.
+          </motion.p>
 
-              {/* Title */}
-              <h3 className="mt-3 text-xl font-semibold text-[#111] leading-snug">
-                {metric.title}
-              </h3>
-
-              {/* Description */}
-              <p className="mt-4 text-sm text-[#888] leading-relaxed">
-                {metric.description}
-              </p>
-
-              {/* Stat */}
-              <div className="mt-8 pt-6 border-t border-[#f0f0f0]">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-[#111]">
-                    <CounterNumber target={metric.stat.value} suffix={metric.stat.suffix} />
-                  </span>
+          {/* Three value props */}
+          <motion.div variants={fadeUp} custom={4} className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {[
+              { icon: Users, label: 'People First', desc: 'Trust-driven property partnerships' },
+              { icon: Recycle, label: 'Sustainable Ops', desc: 'Environmental compliance built in' },
+              { icon: Eye, label: 'Continuous Audit', desc: 'Iterative improvement, every season' },
+            ].map((item, i) => (
+              <div key={item.label} className={`flex flex-col items-start gap-3 ${i > 0 ? 'sm:border-l sm:border-white/[0.04] sm:pl-8' : ''}`}>
+                <div className="w-8 h-8 rounded-lg bg-[#22C55E]/10 flex items-center justify-center">
+                  <item.icon className="w-4 h-4 text-[#22C55E]" />
                 </div>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-[#aaa] mt-1 block">
-                  {metric.stat.label}
-                </span>
+                <span className="text-[10px] tracking-[0.3em] uppercase text-white/50 font-semibold">{item.label}</span>
+                <span className="text-sm text-white/20 leading-relaxed">{item.desc}</span>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </motion.div>
         </div>
       </div>
     </AnimatedSection>
   )
 }
 
-/* ─── Section 4: Lead Capture Form ─── */
+/* ══════════════════════════════════════════════
+   SECTION 4: B2B LEAD CAPTURE
+   ══════════════════════════════════════════════ */
 function ContactSection() {
   const { toast } = useToast()
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
+    fullName: '',
+    email: '',
     phone: '',
+    address: '',
     scope: '',
   })
+  const [attachedFile, setAttachedFile] = useState<File | null>(null)
+  const [isDragging, setIsDragging] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(true)
+  }, [])
+
+  const handleDragLeave = useCallback(() => {
+    setIsDragging(false)
+  }, [])
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragging(false)
+    const file = e.dataTransfer.files[0]
+    if (file) setAttachedFile(file)
+  }, [])
+
+  const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) setAttachedFile(file)
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -534,7 +585,10 @@ function ContactSection() {
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          fileName: attachedFile?.name || null,
+        }),
       })
 
       if (!res.ok) {
@@ -544,14 +598,15 @@ function ContactSection() {
 
       setIsSuccess(true)
       toast({
-        title: 'Submission Received',
-        description: 'Our team will reach out within 24 hours.',
+        title: 'Evaluation Request Received',
+        description: 'Andres will reach out within 24 hours.',
       })
-      setFormData({ firstName: '', lastName: '', phone: '', scope: '' })
+      setFormData({ fullName: '', email: '', phone: '', address: '', scope: '' })
+      setAttachedFile(null)
     } catch {
       toast({
-        title: 'Something went wrong',
-        description: 'Please try again or call us directly.',
+        title: 'Submission Failed',
+        description: 'Please try again or call (714) 723-9477.',
         variant: 'destructive',
       })
     } finally {
@@ -560,108 +615,146 @@ function ContactSection() {
   }
 
   return (
-    <AnimatedSection id="contact" className="py-24 lg:py-32 bg-white relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#22C55E]/[0.03] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#D4A843]/[0.03] rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+    <AnimatedSection id="contact" className="py-24 lg:py-36 bg-[#000000] relative">
+      {/* Subtle glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#22C55E]/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-12">
             <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mb-6">
               <div className="w-8 h-[1px] bg-[#22C55E]" />
-              <span className="text-[10px] tracking-[0.35em] uppercase text-[#22C55E] font-medium">
-                Get Started
+              <span className="text-[10px] tracking-[0.4em] uppercase text-[#22C55E] font-semibold">
+                Start Here
               </span>
               <div className="w-8 h-[1px] bg-[#22C55E]" />
             </motion.div>
-            <motion.h2 variants={fadeUp} custom={1} className="text-4xl sm:text-5xl font-bold text-[#111] leading-[1.05] tracking-tight">
+            <motion.h2 variants={fadeUp} custom={1} className="text-4xl sm:text-5xl font-bold text-white leading-[1.05] tracking-tight">
               Initiate Property
               <br />
-              <span className="text-gradient-green">Transformation.</span>
+              <span className="text-gradient-green">Evaluation.</span>
             </motion.h2>
-            <motion.p variants={fadeUp} custom={2} className="mt-4 text-sm text-[#999]">
-              Zero friction. Zero obligation. Just a conversation about what&apos;s possible.
+            <motion.p variants={fadeUp} custom={2} className="mt-4 text-sm text-white/25">
+              Zero obligation. A conversation about what&apos;s possible for your property.
             </motion.p>
           </div>
 
           {/* Form Card */}
-          <motion.div variants={scaleIn} custom={2} className="bg-white border border-[#eee] rounded-2xl p-8 lg:p-10 shadow-[0_4px_40px_-10px_rgba(0,0,0,0.06)]">
+          <motion.div variants={scaleIn} custom={2} className="glass-card rounded-2xl p-8 lg:p-10">
             {isSuccess ? (
-              <div className="text-center py-8">
+              <div className="text-center py-10">
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200 }}>
                   <CheckCircle2 className="w-16 h-16 text-[#22C55E] mx-auto mb-4" />
                 </motion.div>
-                <h3 className="text-2xl font-semibold text-[#111]">Thank You.</h3>
-                <p className="mt-2 text-sm text-[#888]">Andres will reach out within 24 hours to discuss your property.</p>
+                <h3 className="text-2xl font-semibold text-white">Request Received.</h3>
+                <p className="mt-3 text-sm text-white/30">Andres will reach out within 24 hours to discuss your property evaluation.</p>
                 <Button
                   onClick={() => setIsSuccess(false)}
                   variant="outline"
-                  className="mt-6 rounded-full text-xs tracking-[0.12em] uppercase"
+                  className="mt-8 rounded-full text-[11px] tracking-[0.12em] uppercase border-white/10 text-white/50 hover:bg-white/5 hover:text-white"
                 >
-                  Submit Another
+                  Submit Another Request
                 </Button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Full Name</label>
+                  <Input
+                    required
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    placeholder="John Smith"
+                    className="h-12 bg-white/[0.03] border-white/[0.06] rounded-xl focus:border-[#22C55E]/40 focus:ring-[#22C55E]/10 text-sm text-white placeholder:text-white/15"
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-[#aaa] font-medium mb-2">First Name</label>
+                    <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Corporate Email</label>
                     <Input
                       required
-                      value={formData.firstName}
-                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      placeholder="John"
-                      className="h-12 bg-[#FAFAFA] border-[#eee] rounded-xl focus:border-[#22C55E] focus:ring-[#22C55E]/20 text-sm"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="john@company.com"
+                      className="h-12 bg-white/[0.03] border-white/[0.06] rounded-xl focus:border-[#22C55E]/40 focus:ring-[#22C55E]/10 text-sm text-white placeholder:text-white/15"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-[#aaa] font-medium mb-2">Last Name</label>
+                    <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Direct Phone</label>
                     <Input
                       required
-                      value={formData.lastName}
-                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      placeholder="Smith"
-                      className="h-12 bg-[#FAFAFA] border-[#eee] rounded-xl focus:border-[#22C55E] focus:ring-[#22C55E]/20 text-sm"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="(714) 555-0199"
+                      className="h-12 bg-white/[0.03] border-white/[0.06] rounded-xl focus:border-[#22C55E]/40 focus:ring-[#22C55E]/10 text-sm text-white placeholder:text-white/15"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-[#aaa] font-medium mb-2">Direct Phone</label>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Property Address</label>
                   <Input
                     required
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="(714) 555-0199"
-                    className="h-12 bg-[#FAFAFA] border-[#eee] rounded-xl focus:border-[#22C55E] focus:ring-[#22C55E]/20 text-sm"
+                    value={formData.address}
+                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                    placeholder="100 Business Park Dr, Irvine, CA 92618"
+                    className="h-12 bg-white/[0.03] border-white/[0.06] rounded-xl focus:border-[#22C55E]/40 focus:ring-[#22C55E]/10 text-sm text-white placeholder:text-white/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-[#aaa] font-medium mb-2">Project Scope</label>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Project Scope</label>
                   <Textarea
                     required
                     value={formData.scope}
                     onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
-                    placeholder="Tell us about your property and what you envision..."
-                    className="min-h-[100px] bg-[#FAFAFA] border-[#eee] rounded-xl focus:border-[#22C55E] focus:ring-[#22C55E]/20 text-sm resize-none"
+                    placeholder="Describe your property, current challenges, and what you envision..."
+                    className="min-h-[90px] bg-white/[0.03] border-white/[0.06] rounded-xl focus:border-[#22C55E]/40 focus:ring-[#22C55E]/10 text-sm text-white placeholder:text-white/15 resize-none"
                   />
                 </div>
+
+                {/* File Drop Zone */}
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase text-white/25 font-medium mb-2">Attach Documents</label>
+                  <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    onClick={() => fileInputRef.current?.click()}
+                    className={`drop-zone rounded-xl p-6 cursor-pointer flex flex-col items-center justify-center gap-2 ${
+                      isDragging ? 'active' : ''
+                    }`}
+                  >
+                    <Upload className="w-5 h-5 text-white/15" />
+                    <span className="text-[11px] text-white/20">
+                      {attachedFile ? attachedFile.name : 'Drag & drop site plans or RFPs — or click to browse'}
+                    </span>
+                    <span className="text-[9px] text-white/10 mt-1">PDF, DOC, JPG up to 10MB</span>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      onChange={handleFileSelect}
+                      className="hidden"
+                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    />
+                  </div>
+                </div>
+
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm tracking-[0.12em] uppercase rounded-xl h-14 shadow-[0_0_30px_rgba(34,197,94,0.2)] hover:shadow-[0_0_40px_rgba(34,197,94,0.3)] transition-all duration-300 group"
+                  className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-black text-sm font-semibold tracking-[0.1em] uppercase rounded-xl h-14 shadow-[0_0_30px_rgba(34,197,94,0.2)] hover:shadow-[0_0_40px_rgba(34,197,94,0.3)] transition-all duration-300 group"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Submitting...</span>
+                      <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                      <span>Processing...</span>
                     </div>
                   ) : (
                     <div className="flex items-center gap-2">
                       <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      <span>Initiate Transformation</span>
+                      <span>Submit Evaluation Request</span>
                     </div>
                   )}
                 </Button>
@@ -669,8 +762,8 @@ function ContactSection() {
             )}
 
             {/* Legal Footer */}
-            <p className="mt-6 text-[10px] text-[#bbb] leading-relaxed">
-              By submitting, you agree to receive text messages from ROOTS LANDCARE at the number provided for project scheduling and follow-ups. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to cancel.
+            <p className="mt-6 text-[9px] text-white/15 leading-relaxed">
+              By submitting, you agree to receive text messages from ROOTS LANDCARE at the number provided for project estimates, scheduling, and follow-ups. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to cancel.
             </p>
           </motion.div>
         </div>
@@ -679,67 +772,122 @@ function ContactSection() {
   )
 }
 
-/* ─── Section 5: Monolithic Footer ─── */
+/* ══════════════════════════════════════════════
+   SECTION 5: THE MONOLITHIC FOOTER
+   ══════════════════════════════════════════════ */
 function Footer() {
-  return (
-    <footer className="bg-[#0B0B0B] text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Top divider */}
-        <div className="gold-line w-full opacity-30" />
+  const [newsletterEmail, setNewsletterEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+  const { toast } = useToast()
 
-        <div className="py-16 lg:py-20 flex flex-col lg:flex-row items-start justify-between gap-12">
-          {/* Left Column */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-2">
+  const handleNewsletter = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (newsletterEmail) {
+      setSubscribed(true)
+      setNewsletterEmail('')
+      toast({
+        title: 'Subscribed',
+        description: 'You\'ll receive seasonal asset management intel.',
+      })
+    }
+  }
+
+  return (
+    <footer className="bg-[#050505] border-t border-white/[0.03]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="py-16 lg:py-20 flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-16">
+          {/* Left Anchor */}
+          <div className="space-y-5 max-w-xs">
+            <div className="flex items-center gap-2.5">
               <TreePine className="w-5 h-5 text-[#22C55E]" />
-              <span className="text-base font-bold tracking-[0.15em]">
+              <span className="text-[15px] font-bold tracking-[0.2em] text-white">
                 ROOTS<span className="text-[#22C55E]">.</span>LANDCARE
               </span>
             </div>
-            <div className="space-y-2">
-              <p className="text-sm text-white/50">
-                <span className="text-white/80 font-medium">Andres</span> &nbsp;|&nbsp; 714-723-9477
+            <div className="space-y-2.5">
+              <p className="text-sm text-white/40">
+                <span className="text-white/70 font-medium">Andres</span>
               </p>
               <div className="flex items-center gap-2">
-                <Shield className="w-3 h-3 text-[#D4A843]" />
-                <p className="text-[10px] tracking-[0.2em] uppercase text-white/30 font-medium">
-                  CA LIC # 984427
-                </p>
+                <Phone className="w-3.5 h-3.5 text-white/20" />
+                <a href="tel:7147239477" className="text-sm text-white/40 hover:text-[#22C55E] transition-colors">(714) 723-9477</a>
               </div>
-            </div>
-            <div className="flex items-center gap-2 text-[10px] tracking-[0.15em] uppercase text-white/20">
-              <MapPin className="w-3 h-3" />
-              <span>Southern California</span>
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-white/20" />
+                <a href="mailto:info@rootslandcare.com" className="text-sm text-white/40 hover:text-[#22C55E] transition-colors">info@rootslandcare.com</a>
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <Shield className="w-3 h-3 text-white/15" />
+                <span className="text-[9px] tracking-[0.2em] uppercase text-white/15 font-medium">CA LIC. #984427</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column */}
-          <div className="flex flex-col sm:flex-row gap-8 sm:gap-16">
+          {/* Center Anchor — Quick Links */}
+          <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
             <div className="space-y-4">
-              <span className="text-[10px] tracking-[0.25em] uppercase text-white/30 font-medium">Navigate</span>
+              <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">Services</span>
               <div className="space-y-3">
-                <button onClick={() => document.getElementById('pillars')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/50 hover:text-[#22C55E] transition-colors">Services</button>
-                <button onClick={() => document.getElementById('metrics')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/50 hover:text-[#22C55E] transition-colors">Excellence</button>
-                <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/50 hover:text-[#22C55E] transition-colors">Contact</button>
+                <button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/35 hover:text-white/70 transition-colors">Maintenance</button>
+                <button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/35 hover:text-white/70 transition-colors">Day Porting</button>
+                <button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/35 hover:text-white/70 transition-colors">Construction</button>
               </div>
             </div>
             <div className="space-y-4">
-              <span className="text-[10px] tracking-[0.25em] uppercase text-white/30 font-medium">Legal</span>
+              <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">Company</span>
               <div className="space-y-3">
-                <a href="#" className="block text-sm text-white/50 hover:text-[#22C55E] transition-colors">Privacy Policy</a>
-                <a href="#" className="block text-sm text-white/50 hover:text-[#22C55E] transition-colors">Terms of Service</a>
+                <button onClick={() => document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/35 hover:text-white/70 transition-colors">Mission</button>
+                <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-white/35 hover:text-white/70 transition-colors">Contact</button>
+                <a href="#" className="block text-sm text-white/35 hover:text-white/70 transition-colors">Compliance</a>
               </div>
             </div>
+            <div className="space-y-4">
+              <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">Legal</span>
+              <div className="space-y-3">
+                <a href="#" className="block text-sm text-white/35 hover:text-white/70 transition-colors">Privacy Policy</a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Anchor — Newsletter */}
+          <div className="space-y-4 max-w-xs w-full lg:w-auto">
+            <span className="text-[10px] tracking-[0.25em] uppercase text-white/20 font-semibold">Seasonal Intel</span>
+            <p className="text-sm text-white/25 leading-relaxed">
+              Subscribe for Seasonal Asset Management Intel.
+            </p>
+            {subscribed ? (
+              <div className="flex items-center gap-2 text-[#22C55E] text-sm">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Subscribed</span>
+              </div>
+            ) : (
+              <form onSubmit={handleNewsletter} className="flex gap-2">
+                <Input
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="h-10 bg-white/[0.03] border-white/[0.06] rounded-lg text-xs text-white placeholder:text-white/15 focus:border-[#22C55E]/30 focus:ring-[#22C55E]/10"
+                />
+                <Button
+                  type="submit"
+                  className="shrink-0 bg-white/[0.06] hover:bg-white/[0.1] text-white/50 hover:text-white text-[10px] tracking-[0.12em] uppercase rounded-lg h-10 px-4 border border-white/[0.06] transition-all"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </form>
+            )}
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/5 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[10px] tracking-[0.15em] uppercase text-white/20">
-            &copy; {new Date().getFullYear()} ROOTS LANDCARE. All rights reserved.
+        <div className="border-t border-white/[0.03] py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-[9px] tracking-[0.15em] uppercase text-white/10">
+            Copyright &copy; 2026 Roots Landcare - All Rights Reserved.
           </p>
-          <p className="text-[10px] tracking-[0.1em] text-white/15">
-            Shifting landscapes from cost-center to appreciating asset.
+          <p className="text-[9px] tracking-[0.1em] text-white/[0.06]">
+            Great businesses start at the curb.
           </p>
         </div>
       </div>
@@ -747,15 +895,18 @@ function Footer() {
   )
 }
 
-/* ─── Main Page ─── */
+/* ══════════════════════════════════════════════
+   MAIN PAGE
+   ══════════════════════════════════════════════ */
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#000000]">
+      <UtilityBar />
       <Navigation />
       <main className="flex-1">
         <HeroSection />
-        <PillarsSection />
-        <MetricsSection />
+        <ServicesSection />
+        <MissionSection />
         <ContactSection />
       </main>
       <Footer />
