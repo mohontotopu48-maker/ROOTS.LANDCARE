@@ -660,12 +660,14 @@
   padding: 14px 24px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease-in-out;
   border-left: 2px solid transparent;
+  outline: none;
 }
 
 .dropdown-link-item:hover,
-.dropdown-link-item.active {
+.dropdown-link-item.active,
+.dropdown-link-item:focus-visible {
   background: rgba(0, 168, 112, 0.06);
   border-left-color: #00A870;
 }
@@ -678,7 +680,8 @@
 }
 
 .dropdown-link-item:hover .dropdown-link-label,
-.dropdown-link-item.active .dropdown-link-label {
+.dropdown-link-item.active .dropdown-link-label,
+.dropdown-link-item:focus-visible .dropdown-link-label {
   color: #00A870;
 }
 
@@ -690,7 +693,8 @@
 }
 
 .dropdown-link-item:hover .dropdown-link-desc,
-.dropdown-link-item.active .dropdown-link-desc {
+.dropdown-link-item.active .dropdown-link-desc,
+.dropdown-link-item:focus-visible .dropdown-link-desc {
   color: #6B7280;
 }
 
@@ -704,11 +708,21 @@
 }
 
 .dropdown-preview-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.4s cubic-bezier(0.25, 0.4, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.4, 0.25, 1);
+  pointer-events: none;
+}
+
+.dropdown-preview-img.active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .dropdown-image-overlay {
@@ -731,6 +745,7 @@
   background: rgba(0, 168, 112, 0.1);
   border: 1px solid rgba(0, 168, 112, 0.2);
   border-radius: 4px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 /* Mobile Services List */

@@ -216,13 +216,16 @@ function Navigation() {
                     </ul>
                   </div>
 
-                  {/* Right — Dynamic Image Preview */}
+                  {/* Right — Dynamic Image Preview with Crossfade */}
                   <div className="dropdown-image-preview">
-                    <img
-                      src={dropdownServices[activeService].image}
-                      alt={dropdownServices[activeService].label}
-                      className="dropdown-preview-img"
-                    />
+                    {dropdownServices.map((svc, i) => (
+                      <img
+                        key={svc.label}
+                        src={svc.image}
+                        alt={svc.label}
+                        className={`dropdown-preview-img ${activeService === i ? 'active' : ''}`}
+                      />
+                    ))}
                     <div className="dropdown-image-overlay">
                       <span className="dropdown-image-tag">{dropdownServices[activeService].label}</span>
                     </div>
