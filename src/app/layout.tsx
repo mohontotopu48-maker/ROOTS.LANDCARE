@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ROOTS LANDCARE — Modern Landscapes, Rooted in Care",
-  description: "High-efficiency outdoor solutions, infrastructure maintenance, and sustainable landcare engineered for commercial spaces, developers, and property managers in Orange County and Los Angeles.",
-  keywords: ["commercial landcare", "landscape maintenance", "day porting", "landscape construction", "property management", "Orange County", "Los Angeles", "irrigation"],
+  title: "ROOTS LANDCARE — Modern Landscapes, Engineered for Commercial Assets",
+  description: "High-efficiency property maintenance, dedicated day porting logistics, and sustainable water compliance engineered for developers, property managers, and elite commercial spaces across LA and Orange County.",
+  keywords: ["commercial landcare", "landscape maintenance", "day porting", "landscape construction", "property management", "Orange County", "Los Angeles", "irrigation", "commercial assets", "water compliance"],
   authors: [{ name: "ROOTS LANDCARE" }],
   icons: {
     icon: "/logo.svg",

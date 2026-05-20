@@ -86,3 +86,30 @@ Stage Summary:
 - New twilight architectural hero with warm uplighting + precise vignette
 - Roots Asset AI assistant fully functional with glassmorphic chat panel
 - Electric Leaf Green (#22C55E) remains <5% of visual weight (CTAs + AI accents only)
+
+---
+Task ID: 4
+Agent: Main Agent
+Task: Implement Stay Green counter-strategy — aggressive B2B positioning, new copywriting, streamlined navigation
+
+Work Log:
+- Generated new twilight architectural hero image (hero-architectural.png) with warm amber uplighting and dramatic commercial property aesthetic
+- Updated hero headline: "Modern landscapes, rooted in care. We elevate first impressions." → "Modern Landscapes. Engineered for Commercial Assets."
+- Updated hero subheadline to B2B-focused: "High-efficiency property maintenance, dedicated day porting logistics, and sustainable water compliance engineered for developers, property managers, and elite commercial spaces across LA and Orange County."
+- Changed all CTA buttons from "Book a Consultation" → "Book an Asset Review" (nav, hero, mobile menu)
+- Replaced nav links: Services | Mission | Contact → Services | Performance | Contact
+- Replaced under-hero trust indicators with 3 clean outline badges: [Shield] CA LIC. #984427, [MapPin] LA & OC Coverage, [ClipboardCheck] Commercial Compliance Certified
+- Renamed MissionSection → PerformanceSection (id="performance")
+- Updated Performance section copy: "we engineer appreciating assets" + "Great businesses start at the curb" brand hook
+- Updated Performance section pillars: Asset Partners, Sustainable Compliance, Performance Audit
+- Updated footer Company links: Mission → Performance
+- Updated layout.tsx metadata with new title and description
+- Lint passes clean, dev server compiles successfully
+
+Stage Summary:
+- Complete counter-strategy against Stay Green competitor implemented
+- Ultra-modern B2B positioning with psychological copywriting disruption
+- Streamlined 3-link navigation (Services | Performance | Contact)
+- Authority badges directly beneath hero text (CA LIC, LA & OC Coverage, Commercial Compliance Certified)
+- "Book an Asset Review" as primary CTA replacing generic "Book a Consultation"
+- Performance-driven section replacing soft "Mission" language

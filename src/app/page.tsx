@@ -157,8 +157,8 @@ function Navigation() {
               <button onClick={() => scrollToSection('services')} className="text-[11px] tracking-[0.2em] uppercase text-[#A1A1A1] hover:text-white transition-colors duration-300">
                 Services
               </button>
-              <button onClick={() => scrollToSection('mission')} className="text-[11px] tracking-[0.2em] uppercase text-[#A1A1A1] hover:text-white transition-colors duration-300">
-                Mission
+              <button onClick={() => scrollToSection('performance')} className="text-[11px] tracking-[0.2em] uppercase text-[#A1A1A1] hover:text-white transition-colors duration-300">
+                Performance
               </button>
               <button onClick={() => scrollToSection('contact')} className="text-[11px] tracking-[0.2em] uppercase text-[#A1A1A1] hover:text-white transition-colors duration-300">
                 Contact
@@ -171,7 +171,7 @@ function Navigation() {
                 onClick={() => scrollToSection('contact')}
                 className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-[11px] font-semibold tracking-[0.12em] uppercase rounded-full px-6 h-10 shadow-[0_0_24px_rgba(34,197,94,0.25)] hover:shadow-[0_0_36px_rgba(34,197,94,0.35)] transition-all duration-300"
               >
-                Book a Consultation
+                Book an Asset Review
               </Button>
             </div>
 
@@ -203,14 +203,14 @@ function Navigation() {
               className="flex flex-col gap-8"
             >
               <button onClick={() => scrollToSection('services')} className="text-left text-2xl font-light tracking-wide text-[#A1A1A1]">Services</button>
-              <button onClick={() => scrollToSection('mission')} className="text-left text-2xl font-light tracking-wide text-[#A1A1A1]">Mission</button>
+              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#A1A1A1]">Performance</button>
               <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-[#A1A1A1]">Contact</button>
               <div className="accent-line w-12 my-2" />
               <Button
                 onClick={() => scrollToSection('contact')}
                 className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-sm font-semibold tracking-[0.12em] uppercase rounded-full px-8 h-12 w-full"
               >
-                Book a Consultation
+                Book an Asset Review
               </Button>
               <div className="flex items-center gap-3 mt-4 text-[#A1A1A1] text-sm">
                 <Phone className="w-4 h-4" />
@@ -269,13 +269,9 @@ function HeroSection() {
             transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold text-white leading-[0.95] tracking-tight"
           >
-            Modern landscapes,
+            Modern Landscapes.
             <br />
-            <span className="text-gradient-green">rooted in care.</span>
-            <br />
-            <span className="text-[#A1A1A1] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light">
-              We elevate first impressions.
-            </span>
+            <span className="text-gradient-green">Engineered for Commercial Assets.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -285,7 +281,7 @@ function HeroSection() {
             transition={{ duration: 0.8, delay: 0.9 }}
             className="mt-8 text-[15px] sm:text-base text-[#A1A1A1]/70 max-w-xl leading-[1.8] font-light"
           >
-            High-efficiency outdoor solutions, infrastructure maintenance, and sustainable landcare engineered specifically for commercial spaces, developers, and property managers.
+            High-efficiency property maintenance, dedicated day porting logistics, and sustainable water compliance engineered for developers, property managers, and elite commercial spaces across LA and Orange County.
           </motion.p>
 
           {/* Dual CTAs */}
@@ -299,7 +295,7 @@ function HeroSection() {
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-[#22C55E] hover:bg-[#16A34A] text-black text-sm font-semibold tracking-[0.1em] uppercase rounded-full px-8 h-14 shadow-[0_0_40px_rgba(34,197,94,0.25)] hover:shadow-[0_0_60px_rgba(34,197,94,0.35)] transition-all duration-500 group"
             >
-              Book a Consultation
+              Book an Asset Review
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
             <a href="tel:7147239477">
@@ -313,22 +309,30 @@ function HeroSection() {
             </a>
           </motion.div>
 
-          {/* Trust Indicators */}
+          {/* Under-Hero Authority Badges */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.5 }}
-            className="mt-12 flex items-center gap-6"
+            className="mt-14 flex flex-wrap items-center gap-4"
           >
-            <div className="float-badge flex items-center gap-2 bg-[#131514]/60 backdrop-blur-md border border-white/[0.05] rounded-full px-4 py-2">
-              <Shield className="w-3 h-3 text-[#6B6B6B]" />
-              <span className="text-[9px] tracking-[0.25em] uppercase text-[#A1A1A1]/60 font-medium">
+            <div className="flex items-center gap-2.5 border border-white/[0.08] rounded-full px-4 py-2 backdrop-blur-sm bg-white/[0.02]">
+              <Shield className="w-3.5 h-3.5 text-[#A1A1A1]/50" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1A1]/70 font-medium">
                 CA LIC. #984427
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#22C55E] pulse-ring" />
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#6B6B6B]">OC & LA Coverage</span>
+            <div className="flex items-center gap-2.5 border border-white/[0.08] rounded-full px-4 py-2 backdrop-blur-sm bg-white/[0.02]">
+              <MapPin className="w-3.5 h-3.5 text-[#A1A1A1]/50" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1A1]/70 font-medium">
+                LA & OC Coverage
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5 border border-white/[0.08] rounded-full px-4 py-2 backdrop-blur-sm bg-white/[0.02]">
+              <ClipboardCheck className="w-3.5 h-3.5 text-[#A1A1A1]/50" />
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1A1]/70 font-medium">
+                Commercial Compliance Certified
+              </span>
             </div>
           </motion.div>
         </div>
@@ -476,11 +480,11 @@ function ServicesSection() {
 }
 
 /* ══════════════════════════════════════════════
-   SECTION 3: THE MISSION & NARRATIVE
+   SECTION 3: PERFORMANCE & POSITIONING
    ══════════════════════════════════════════════ */
-function MissionSection() {
+function PerformanceSection() {
   return (
-    <AnimatedSection id="mission" className="py-24 lg:py-36 bg-[#131514] relative noise-overlay">
+    <AnimatedSection id="performance" className="py-24 lg:py-36 bg-[#131514] relative noise-overlay">
       <div className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/[0.02] hidden lg:block" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
@@ -488,33 +492,33 @@ function MissionSection() {
           <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mb-16">
             <div className="w-8 h-[1px] bg-[#22C55E]" />
             <span className="text-[10px] tracking-[0.4em] uppercase text-[#22C55E] font-semibold">
-              Our Mission
+              Performance Standard
             </span>
             <div className="w-8 h-[1px] bg-[#22C55E]" />
           </motion.div>
 
           <motion.div variants={fadeUp} custom={1} className="space-y-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight">
-              We don&apos;t just manage landscapes—
+              We don&apos;t just maintain landscapes—
             </h2>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
-              <span className="text-gradient-green">we preserve commercial assets.</span>
+              <span className="text-gradient-green">we engineer appreciating assets.</span>
             </h2>
           </motion.div>
 
           <motion.p variants={fadeUp} custom={2} className="mt-10 text-base sm:text-lg text-[#A1A1A1]/60 leading-[1.9] max-w-2xl">
-            We partner with you to deliver clean, consistent, and sustainable outdoor environments that make a lasting impression on your tenants, clients, and assets.
+            Every property we service is treated as a commercial asset. Our performance-driven approach ensures measurable results in curb appeal, water efficiency, and long-term property valuation.
           </motion.p>
 
           <motion.p variants={fadeUp} custom={3} className="mt-6 text-base sm:text-lg text-[#A1A1A1]/40 leading-[1.9] max-w-2xl font-light italic">
-            Great businesses grow from the ground up.
+            Great businesses start at the curb.
           </motion.p>
 
           <motion.div variants={fadeUp} custom={4} className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {[
-              { icon: Users, label: 'People First', desc: 'Trust-driven property partnerships' },
-              { icon: Recycle, label: 'Sustainable Ops', desc: 'Environmental compliance built in' },
-              { icon: Eye, label: 'Continuous Audit', desc: 'Iterative improvement, every season' },
+              { icon: Users, label: 'Asset Partners', desc: 'Dedicated property management alliances' },
+              { icon: Recycle, label: 'Sustainable Compliance', desc: 'Water & environmental regulation built in' },
+              { icon: Eye, label: 'Performance Audit', desc: 'Measurable results, every season' },
             ].map((item, i) => (
               <div key={item.label} className={`flex flex-col items-start gap-3 ${i > 0 ? 'sm:border-l sm:border-white/[0.04] sm:pl-8' : ''}`}>
                 <div className="w-8 h-8 rounded-lg bg-[#22C55E]/[0.08] flex items-center justify-center">
@@ -1050,7 +1054,7 @@ function Footer() {
             <div className="space-y-4">
               <span className="text-[10px] tracking-[0.25em] uppercase text-[#6B6B6B] font-semibold">Company</span>
               <div className="space-y-3">
-                <button onClick={() => document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-[#A1A1A1]/50 hover:text-[#A1A1A1] transition-colors">Mission</button>
+                <button onClick={() => document.getElementById('performance')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-[#A1A1A1]/50 hover:text-[#A1A1A1] transition-colors">Performance</button>
                 <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="block text-sm text-[#A1A1A1]/50 hover:text-[#A1A1A1] transition-colors">Contact</button>
                 <a href="#" className="block text-sm text-[#A1A1A1]/50 hover:text-[#A1A1A1] transition-colors">Compliance</a>
               </div>
@@ -1120,7 +1124,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <ServicesSection />
-        <MissionSection />
+        <PerformanceSection />
         <ContactSection />
       </main>
       <Footer />
