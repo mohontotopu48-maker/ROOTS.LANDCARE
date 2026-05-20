@@ -107,10 +107,10 @@ const serviceCategories = [
     label: 'Maintenance',
     image: '/service-maintenance.png',
     items: [
-      { label: 'Lawn & Turf Care', href: '/services/lawn-turf-care' },
-      { label: 'Mulching Services', href: '/services/mulching-services' },
-      { label: 'Field Rotation Mapping', href: '/services/field-rotation-mapping' },
-      { label: 'Groundcover Precision', href: '/services/groundcover-precision' },
+      { label: 'Lawn & Turf Care', href: '/services/maintenance#lawn-turf' },
+      { label: 'Mulching Services', href: '/services/maintenance#mulching' },
+      { label: 'Field Rotation Mapping', href: '/services/maintenance#field-rotation' },
+      { label: 'Groundcover Precision', href: '/services/maintenance#groundcover' },
     ],
   },
   {
@@ -118,10 +118,10 @@ const serviceCategories = [
     label: 'Logistics',
     image: '/service-dayporting.png',
     items: [
-      { label: 'Day Porting', href: '/services/day-porting' },
-      { label: 'Graffiti Removal', href: '/services/graffiti-removal' },
-      { label: 'Bulk Trash Hauling', href: '/services/bulk-trash-hauling' },
-      { label: 'Property Monitoring', href: '/services/property-monitoring' },
+      { label: 'Day Porting', href: '/services/logistics#day-porting' },
+      { label: 'Graffiti Removal', href: '/services/logistics#graffiti' },
+      { label: 'Bulk Trash Hauling', href: '/services/logistics#trash-hauling' },
+      { label: 'Property Monitoring', href: '/services/logistics#monitoring' },
     ],
   },
   {
@@ -129,10 +129,10 @@ const serviceCategories = [
     label: 'Construction',
     image: '/service-construction.png',
     items: [
-      { label: 'Design-Build', href: '/services/design-build' },
-      { label: 'Hardscape Install', href: '/services/hardscape-install' },
-      { label: 'Landscape Lighting', href: '/services/landscape-lighting' },
-      { label: 'Irrigation Renovations', href: '/services/irrigation-renovations' },
+      { label: 'Design-Build', href: '/services/construction#design-build' },
+      { label: 'Hardscape Install', href: '/services/construction#hardscape' },
+      { label: 'Landscape Lighting', href: '/services/construction#lighting' },
+      { label: 'Irrigation Renovations', href: '/services/construction#irrigation' },
     ],
   },
   {
@@ -140,10 +140,10 @@ const serviceCategories = [
     label: 'Compliance',
     image: '/service-compliance.png',
     items: [
-      { label: 'Water Auditing', href: '/services/water-auditing' },
-      { label: 'Recycled Water System', href: '/services/recycled-water-system' },
-      { label: 'Tree Health Care', href: '/services/tree-health-care' },
-      { label: 'Drought Defense', href: '/services/drought-defense' },
+      { label: 'Water Auditing', href: '/services/compliance#water-auditing' },
+      { label: 'Recycled Water System', href: '/services/compliance#recycled-water' },
+      { label: 'Tree Health Care', href: '/services/compliance#tree-care' },
+      { label: 'Drought Defense', href: '/services/compliance#drought-defense' },
     ],
   },
 ]
