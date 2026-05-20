@@ -238,6 +238,32 @@
 .typing-dot:nth-child(3) { animation: typing-dot 1.4s ease-in-out 0.4s infinite; }
 
 /* ══════════════════════════════════════════════
+   HEADER LOGO — Brand Glow Micro-Interaction
+   ══════════════════════════════════════════════ */
+.header-logo-group {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header-tree-logo {
+  transition: filter 0.25s ease-in-out, color 0.25s ease-in-out;
+  will-change: filter;
+}
+
+/* Hovering ANY part of the group triggers the glow on the tree icon */
+.header-logo-group:hover .header-tree-logo {
+  filter: drop-shadow(0 0 6px rgba(0, 168, 112, 0.5)) drop-shadow(0 0 14px rgba(0, 168, 112, 0.25)) brightness(1.15);
+  color: #00A870;
+}
+
+/* Subtle text accent on hover to reinforce the connection */
+.header-logo-group:hover span {
+  color: #1D1D1F;
+}
+
+/* ══════════════════════════════════════════════
    FOOTER — Deep Charcoal Midnight Blue
    ══════════════════════════════════════════════ */
 .roots-footer {

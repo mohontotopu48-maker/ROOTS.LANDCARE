@@ -168,8 +168,8 @@ function Navigation() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
 
           {/* Logo — Left Anchor */}
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group transition-opacity hover:opacity-90 shrink-0">
-            <RootsLogo className="h-9 w-auto text-[#1D1D1F]" />
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="header-logo-group flex items-center gap-3 group shrink-0">
+            <RootsLogo className="header-tree-logo h-9 w-auto text-[#1D1D1F]" />
             <span className="text-lg font-bold tracking-tight text-[#1D1D1F]">
               ROOTS<span className="text-[#00875A]">.</span>LANDCARE
             </span>
