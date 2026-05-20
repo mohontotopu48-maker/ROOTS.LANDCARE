@@ -153,3 +153,28 @@ Stage Summary:
 - White floating service cards with subtle shadows
 - Light glassmorphic AI chat panel with NXLBYLDR/VSUALdigitalmedia footer
 - Crisp monolithic footer with compliance and attribution
+
+---
+Task ID: 6
+Agent: Main Agent
+Task: Integrate custom SVG logo header, remove utility bar, implement sticky header
+
+Work Log:
+- Replaced UtilityBar + fixed Navigation with single sticky header matching provided HTML spec
+- Created RootsLogo component with full custom SVG path (tree/root icon with 10+ path elements)
+- New header: `sticky top-0 z-50 w-full border-b border-[#1D1D1F]/5 bg-white/80 backdrop-blur-md`
+- Logo left anchor: custom SVG + "ROOTS.LANDCARE" text with green dot
+- Center nav: Services | Performance | Contact (clean `text-sm font-medium` style)
+- Right actions: Phone number with icon + solid green pill CTA "Book a Consultation" with hover scale effect
+- Mobile menu: updated padding from pt-28 to pt-20 (no utility bar offset)
+- Updated footer logo to use RootsLogo component (green color) instead of TreePine icon
+- Removed TreePine from imports (no longer used)
+- Removed UtilityBar component entirely
+- Updated hero pt-28 → pt-20 (no utility bar offset)
+- Lint passes clean, dev server compiles successfully
+
+Stage Summary:
+- Custom SVG logo integrated across header and footer
+- Clean single sticky header replacing dual utility bar + fixed nav
+- Apple-style frosted glass header with `bg-white/80 backdrop-blur-md`
+- CTA button matches provided spec with hover scale and focus-visible outlines
