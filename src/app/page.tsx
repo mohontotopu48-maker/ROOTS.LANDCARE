@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import {
-  Phone, ChevronRight, Leaf, Shield, ArrowRight,
+  Phone, ChevronRight, ChevronDown, Leaf, Shield, ArrowRight,
   CheckCircle2, MapPin, Users, Menu, X, Send, Mail,
   Truck, HardHat, Upload, ClipboardCheck, Recycle,
   Eye, Bot, Sparkles, XCircle
@@ -99,15 +99,67 @@ function RootsLogo({ className = 'h-9 w-auto' }: { className?: string }) {
 }
 
 /* ══════════════════════════════════════════════
-   NAVIGATION — Premium sticky header with custom SVG
+   NAVIGATION — Premium sticky header with mega menu
    ══════════════════════════════════════════════ */
+const megaMenuData = [
+  {
+    category: 'Maintenance',
+    links: [
+      { label: 'Lawn & Turf Care', href: '#services' },
+      { label: 'Mulching Services', href: '#services' },
+      { label: 'Field Rotation Mapping', href: '#services' },
+      { label: 'Groundcover Precision', href: '#services' },
+    ],
+  },
+  {
+    category: 'Logistics',
+    links: [
+      { label: 'Day Porting', href: '#services' },
+      { label: 'Graffiti Removal', href: '#services' },
+      { label: 'Bulk Trash Hauling', href: '#services' },
+      { label: 'Property Monitoring', href: '#services' },
+    ],
+  },
+  {
+    category: 'Construction',
+    links: [
+      { label: 'Design-Build', href: '#services' },
+      { label: 'Hardscape Install', href: '#services' },
+      { label: 'Landscape Lighting', href: '#services' },
+      { label: 'Irrigation Renovations', href: '#services' },
+    ],
+  },
+  {
+    category: 'Compliance',
+    links: [
+      { label: 'Water Auditing', href: '#services' },
+      { label: 'Recycled Water System', href: '#services' },
+      { label: 'Tree Health Care', href: '#services' },
+      { label: 'Drought Defense', href: '#services' },
+    ],
+  },
+]
+
 function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
+  const [megaOpen, setMegaOpen] = useState(false)
+  const megaTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const scrollToSection = (id: string) => {
     setMobileOpen(false)
+    setMobileServicesOpen(false)
     const el = document.getElementById(id)
     el?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleMegaEnter = () => {
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current)
+    setMegaOpen(true)
+  }
+
+  const handleMegaLeave = () => {
+    megaTimeoutRef.current = setTimeout(() => setMegaOpen(false), 150)
   }
 
   return (
@@ -116,31 +168,95 @@ function Navigation() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
 
           {/* Logo — Left Anchor */}
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group transition-opacity hover:opacity-90">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group transition-opacity hover:opacity-90 shrink-0">
             <RootsLogo className="h-9 w-auto text-[#1D1D1F]" />
             <span className="text-lg font-bold tracking-tight text-[#1D1D1F]">
               ROOTS<span className="text-[#00875A]">.</span>LANDCARE
             </span>
           </button>
 
-          {/* Center Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <button onClick={() => scrollToSection('services')} className="text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors">
-              Services
+          {/* Center Nav Links — Desktop */}
+          <nav className="hidden lg:flex items-center gap-1">
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
+            >
+              Home
             </button>
-            <button onClick={() => scrollToSection('performance')} className="text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors">
-              Performance
+
+            <button
+              onClick={() => scrollToSection('performance')}
+              className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
+            >
+              About
             </button>
-            <button onClick={() => scrollToSection('contact')} className="text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors">
+
+            {/* Services — Mega Menu Trigger */}
+            <div
+              className={`has-mega-menu relative ${megaOpen ? 'mega-open' : ''}`}
+              onMouseEnter={handleMegaEnter}
+              onMouseLeave={handleMegaLeave}
+            >
+              <button
+                onClick={() => setMegaOpen(!megaOpen)}
+                className={`nav-item flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-lg transition-all ${
+                  megaOpen ? 'text-[#1D1D1F] bg-black/[0.03]' : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.03]'
+                }`}
+              >
+                Services
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {/* Mega Menu Panel */}
+              <div className="mega-menu-panel">
+                <div className="glass-card-light rounded-2xl shadow-xl border border-black/[0.04] overflow-hidden mt-2">
+                  <div className="mega-menu-grid">
+                    {megaMenuData.map((col) => (
+                      <div key={col.category} className="mega-menu-col">
+                        <span className="col-category">{col.category}</span>
+                        <ul className="col-links">
+                          {col.links.map((link) => (
+                            <li key={link.label}>
+                              <a
+                                href={link.href}
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  setMegaOpen(false)
+                                  scrollToSection('services')
+                                }}
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={() => scrollToSection('performance')}
+              className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
+            >
+              Portfolios
+            </button>
+
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
+            >
               Contact
             </button>
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a href="tel:7147239477" className="hidden sm:inline-flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors gap-1.5">
               <Phone className="w-4 h-4" />
-              (714) 723-9477
+              <span className="hidden xl:inline">(714) 723-9477</span>
             </a>
             <a
               href="#contact"
@@ -153,7 +269,7 @@ function Navigation() {
             {/* Mobile Toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 text-[#1D1D1F]"
+              className="lg:hidden p-2 text-[#1D1D1F]"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -170,18 +286,74 @@ function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl pt-20 px-8 md:hidden"
+            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl pt-20 px-8 lg:hidden overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="flex flex-col gap-8"
+              className="flex flex-col gap-1"
             >
-              <button onClick={() => scrollToSection('services')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F]">Services</button>
-              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F]">Performance</button>
-              <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F]">Contact</button>
-              <div className="w-12 h-[1px] bg-black/[0.06] my-2" />
+              <button onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setMobileOpen(false) }} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+                Home
+              </button>
+              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+                About
+              </button>
+
+              {/* Services — Accordion */}
+              <div>
+                <button
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  className="w-full flex items-center justify-between text-2xl font-light tracking-wide text-[#1D1D1F] py-3"
+                >
+                  <span>Services</span>
+                  <ChevronDown className={`w-5 h-5 text-[#6E6E73] transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {mobileServicesOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mega-menu-grid pb-4">
+                        {megaMenuData.map((col) => (
+                          <div key={col.category} className="mega-menu-col">
+                            <span className="col-category">{col.category}</span>
+                            <ul className="col-links">
+                              {col.links.map((link) => (
+                                <li key={link.label}>
+                                  <a
+                                    href={link.href}
+                                    onClick={(e) => {
+                                      e.preventDefault()
+                                      scrollToSection('services')
+                                    }}
+                                  >
+                                    {link.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+                Portfolios
+              </button>
+              <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+                Contact
+              </button>
+
+              <div className="w-12 h-[1px] bg-black/[0.06] my-4" />
               <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
@@ -189,7 +361,7 @@ function Navigation() {
               >
                 Book a Consultation
               </a>
-              <div className="flex items-center gap-3 mt-4 text-[#6E6E73] text-sm">
+              <div className="flex items-center gap-3 mt-6 text-[#6E6E73] text-sm">
                 <Phone className="w-4 h-4" />
                 <span>(714) 723-9477</span>
               </div>
