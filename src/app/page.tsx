@@ -101,42 +101,24 @@ function RootsLogo({ className = 'h-9 w-auto' }: { className?: string }) {
 /* ══════════════════════════════════════════════
    NAVIGATION — Premium sticky header with mega menu
    ══════════════════════════════════════════════ */
-const megaMenuData = [
+const dropdownServices = [
   {
-    category: 'Maintenance',
-    links: [
-      { label: 'Lawn & Turf Care', href: '#services' },
-      { label: 'Mulching Services', href: '#services' },
-      { label: 'Field Rotation Mapping', href: '#services' },
-      { label: 'Groundcover Precision', href: '#services' },
-    ],
+    label: 'Maintenance',
+    href: '/services/maintenance',
+    description: 'Commercial landscape management & precision turf care',
+    image: '/service-maintenance.png',
   },
   {
-    category: 'Logistics',
-    links: [
-      { label: 'Day Porting', href: '#services' },
-      { label: 'Graffiti Removal', href: '#services' },
-      { label: 'Bulk Trash Hauling', href: '#services' },
-      { label: 'Property Monitoring', href: '#services' },
-    ],
+    label: 'Day Porting',
+    href: '/services/day-porting',
+    description: 'Daily facility upkeep, litter removal & property monitoring',
+    image: '/service-dayporting.png',
   },
   {
-    category: 'Construction',
-    links: [
-      { label: 'Design-Build', href: '#services' },
-      { label: 'Hardscape Install', href: '#services' },
-      { label: 'Landscape Lighting', href: '#services' },
-      { label: 'Irrigation Renovations', href: '#services' },
-    ],
-  },
-  {
-    category: 'Compliance',
-    links: [
-      { label: 'Water Auditing', href: '#services' },
-      { label: 'Recycled Water System', href: '#services' },
-      { label: 'Tree Health Care', href: '#services' },
-      { label: 'Drought Defense', href: '#services' },
-    ],
+    label: 'Construction',
+    href: '/services/construction',
+    description: 'Design-build installation, hardscape & irrigation renovations',
+    image: '/service-construction.png',
   },
 ]
 
@@ -144,6 +126,7 @@ function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
+  const [activeService, setActiveService] = useState(0)
   const megaTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const scrollToSection = (id: string) => {
@@ -159,7 +142,10 @@ function Navigation() {
   }
 
   const handleMegaLeave = () => {
-    megaTimeoutRef.current = setTimeout(() => setMegaOpen(false), 150)
+    megaTimeoutRef.current = setTimeout(() => {
+      setMegaOpen(false)
+      setActiveService(0)
+    }, 150)
   }
 
   return (
@@ -191,7 +177,7 @@ function Navigation() {
               About
             </button>
 
-            {/* Services — Mega Menu Trigger */}
+            {/* Services — Mega Dropdown Trigger */}
             <div
               className={`has-mega-menu relative ${megaOpen ? 'mega-open' : ''}`}
               onMouseEnter={handleMegaEnter}
@@ -207,31 +193,39 @@ function Navigation() {
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {/* Mega Menu Panel */}
+              {/* Services Dropdown Panel — Split Layout */}
               <div className="mega-menu-panel">
-                <div className="glass-card-light rounded-2xl shadow-xl border border-black/[0.04] overflow-hidden mt-2">
-                  <div className="mega-menu-grid">
-                    {megaMenuData.map((col) => (
-                      <div key={col.category} className="mega-menu-col">
-                        <span className="col-category">{col.category}</span>
-                        <ul className="col-links">
-                          {col.links.map((link) => (
-                            <li key={link.label}>
-                              <a
-                                href={link.href}
-                                onClick={(e) => {
-                                  e.preventDefault()
-                                  setMegaOpen(false)
-                                  scrollToSection('services')
-                                }}
-                              >
-                                {link.label}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                <div className="services-dropdown-panel">
+                  {/* Left — Service Links */}
+                  <div className="dropdown-links-col">
+                    <span className="dropdown-col-label">Our Services</span>
+                    <ul className="dropdown-link-list">
+                      {dropdownServices.map((svc, i) => (
+                        <li key={svc.label}>
+                          <a
+                            href={svc.href}
+                            className={`dropdown-link-item ${activeService === i ? 'active' : ''}`}
+                            onMouseEnter={() => setActiveService(i)}
+                            onClick={() => setMegaOpen(false)}
+                          >
+                            <span className="dropdown-link-label">{svc.label}</span>
+                            <span className="dropdown-link-desc">{svc.description}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Right — Dynamic Image Preview */}
+                  <div className="dropdown-image-preview">
+                    <img
+                      src={dropdownServices[activeService].image}
+                      alt={dropdownServices[activeService].label}
+                      className="dropdown-preview-img"
+                    />
+                    <div className="dropdown-image-overlay">
+                      <span className="dropdown-image-tag">{dropdownServices[activeService].label}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -319,26 +313,17 @@ function Navigation() {
                       transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mega-menu-grid pb-4">
-                        {megaMenuData.map((col) => (
-                          <div key={col.category} className="mega-menu-col">
-                            <span className="col-category">{col.category}</span>
-                            <ul className="col-links">
-                              {col.links.map((link) => (
-                                <li key={link.label}>
-                                  <a
-                                    href={link.href}
-                                    onClick={(e) => {
-                                      e.preventDefault()
-                                      scrollToSection('services')
-                                    }}
-                                  >
-                                    {link.label}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                      <div className="mobile-services-list pb-4">
+                        {dropdownServices.map((svc) => (
+                          <a
+                            key={svc.label}
+                            href={svc.href}
+                            className="mobile-service-link"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            <span className="mobile-service-label">{svc.label}</span>
+                            <span className="mobile-service-desc">{svc.description}</span>
+                          </a>
                         ))}
                       </div>
                     </motion.div>
