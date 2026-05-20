@@ -1190,7 +1190,7 @@ function Footer() {
               ROOTS<span className="accent-dot">.</span>LANDCARE
             </span>
           </button>
-          <p className="brand-contact-name">Andres</p>
+          <p className="brand-contact-name">Andres Jimenez</p>
           <div className="brand-meta">
             <a href="tel:7147239477" className="meta-link">
               <Phone className="w-3.5 h-3.5" />
