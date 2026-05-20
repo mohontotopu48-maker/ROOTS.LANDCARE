@@ -193,41 +193,43 @@ function Navigation() {
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {/* Services Dropdown Panel — Split Layout */}
+              {/* Services Mega Menu — Premium Split-Layout Dropdown */}
               <div className="mega-menu-panel">
-                <div className="services-dropdown-panel">
-                  {/* Left — Service Links */}
-                  <div className="dropdown-links-col">
-                    <span className="dropdown-col-label">Our Services</span>
-                    <ul className="dropdown-link-list">
+                <div className="services-mega-menu">
+                  {/* Left Column — Navigation Links */}
+                  <nav className="mega-nav-col" aria-label="Service categories">
+                    <span className="mega-nav-heading">Our Services</span>
+                    <ul className="mega-nav-list">
                       {dropdownServices.map((svc, i) => (
                         <li key={svc.label}>
                           <a
                             href={svc.href}
-                            className={`dropdown-link-item ${activeService === i ? 'active' : ''}`}
+                            className={`mega-nav-link ${activeService === i ? 'active' : ''}`}
                             onMouseEnter={() => setActiveService(i)}
                             onClick={() => setMegaOpen(false)}
                           >
-                            <span className="dropdown-link-label">{svc.label}</span>
-                            <span className="dropdown-link-desc">{svc.description}</span>
+                            <span className="mega-nav-link-label">{svc.label}</span>
+                            <span className="mega-nav-link-desc">{svc.description}</span>
                           </a>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </nav>
 
-                  {/* Right — Dynamic Image Preview with Crossfade */}
-                  <div className="dropdown-image-preview">
-                    {dropdownServices.map((svc, i) => (
-                      <img
-                        key={svc.label}
-                        src={svc.image}
-                        alt={svc.label}
-                        className={`dropdown-preview-img ${activeService === i ? 'active' : ''}`}
-                      />
-                    ))}
-                    <div className="dropdown-image-overlay">
-                      <span className="dropdown-image-tag">{dropdownServices[activeService].label}</span>
+                  {/* Right Column — Dynamic Image Preview Card */}
+                  <div className="menu-preview-image-card">
+                    <div className="preview-card-media">
+                      {dropdownServices.map((svc, i) => (
+                        <img
+                          key={svc.label}
+                          src={svc.image}
+                          alt={`${svc.label} — ${svc.description}`}
+                          className={`preview-card-img ${activeService === i ? 'active' : ''}`}
+                        />
+                      ))}
+                    </div>
+                    <div className="preview-card-overlay">
+                      <span className="preview-card-tag">{dropdownServices[activeService].label}</span>
                     </div>
                   </div>
                 </div>
