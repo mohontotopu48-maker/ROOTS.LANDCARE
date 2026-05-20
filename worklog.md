@@ -113,3 +113,43 @@ Stage Summary:
 - Authority badges directly beneath hero text (CA LIC, LA & OC Coverage, Commercial Compliance Certified)
 - "Book an Asset Review" as primary CTA replacing generic "Book a Consultation"
 - Performance-driven section replacing soft "Mission" language
+
+---
+Task ID: 5
+Agent: Main Agent
+Task: Complete Apple Light Mode redesign — abandon dark theme, ultra-clean premium B2B
+
+Work Log:
+- Generated bright sun-drenched hero image (hero-light.png) — Southern California commercial property with blue sky, green turf, concrete/glass
+- Completely rewrote globals.css for Apple Light Mode:
+  - Primary canvas: Pure White (#FFFFFF) + Architectural Gray (#F5F5F7)
+  - Typography: Off-Black (#1D1D1F) for headers, Muted Gray (#6E6E73) for secondary
+  - Accent: Premium Leaf Green (#00875A) — CTAs only, used sparingly
+  - Glassmorphism: glass-light-nav (white blur), glass-hero-panel (translucent white), glass-card-light (white + shadow-sm), glass-chat-light (white blur)
+  - Light mode scrollbar (white/gray)
+  - Light mode chat bubbles, typing dots, drop zone
+  - Removed all dark-mode CSS (noise overlay, warm vignette, forest obsidian)
+- Completely rebuilt page.tsx for Apple Light Mode:
+  - Hero: bright sun-drenched bg with light gradient overlays, Off-Black typography
+  - Headline: "Modern landscapes, rooted in care. We elevate first impressions."
+  - Subheadline: B2B-focused property maintenance copy
+  - CTAs: Solid green pill "Book an Asset Review" + clean outline ghost "Call"
+  - Service cards: white floating cards with subtle shadow-sm over #F5F5F7 section bg
+  - Performance section: clean white bg, centered layout
+  - Contact form: light inputs with white bg, subtle borders
+  - Roots Asset AI: clean white launcher tab + light glassmorphic chat panel
+  - AI chat footer: "Powered by NXLBYLDR AI | managed by VSUALdigitalmedia.com"
+  - Footer: crisp white bg, ultra-clean layout
+  - Footer bottom bar: "© 2026 Roots Landcare. All rights reserved. | CA LIC. #984427 | Powered by NXLBYLDR CRM | managed by VSUALdigitalmedia.com"
+- Updated layout.tsx: body class bg-white text-[#1D1D1F], new metadata
+- Lint passes clean, dev server compiles successfully
+
+Stage Summary:
+- Complete Apple Light Mode redesign — zero dark mode remnants
+- Premium, ultra-clean B2B aesthetic with massive white space
+- Off-Black (#1D1D1F) + Muted Gray (#6E6E73) typography on pure white
+- Leaf Green (#00875A) used sparingly for CTAs only
+- Bright, sun-drenched hero with light gradient overlays
+- White floating service cards with subtle shadows
+- Light glassmorphic AI chat panel with NXLBYLDR/VSUALdigitalmedia footer
+- Crisp monolithic footer with compliance and attribution

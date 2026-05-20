@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ROOTS LANDCARE — Modern Landscapes, Engineered for Commercial Assets",
-  description: "High-efficiency property maintenance, dedicated day porting logistics, and sustainable water compliance engineered for developers, property managers, and elite commercial spaces across LA and Orange County.",
+  title: "ROOTS LANDCARE — Modern Landscapes, Rooted in Care",
+  description: "High-efficiency property maintenance, day porting logistics, and sustainable water compliance engineered specifically for developers, property managers, and elite commercial spaces in LA and Orange County.",
   keywords: ["commercial landcare", "landscape maintenance", "day porting", "landscape construction", "property management", "Orange County", "Los Angeles", "irrigation", "commercial assets", "water compliance"],
   authors: [{ name: "ROOTS LANDCARE" }],
   icons: {
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0F1110] text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-[#1D1D1F]`}
       >
         {children}
         <Toaster />
