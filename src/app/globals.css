@@ -239,8 +239,50 @@
 
 /* ═══ UTILITY BAR ═══ */
 .utility-bar-light {
-  background: #FFFFFF;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: #FAFAFA;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* ═══ NXLBYLDR MONOGRAM ═══ */
+.nxl-monogram {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ═══ FOOTER LINKS ═══ */
+.footer-links-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links-grid a,
+.footer-links-grid button {
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+/* ═══ INTEL FORM ═══ */
+.intel-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.intel-input {
+  flex: 1;
+}
+
+.intel-btn {
+  flex-shrink: 0;
+}
+
+.intel-btn svg {
+  display: block;
 }
 
 /* ═══ SECTION DIVIDER ═══ */
