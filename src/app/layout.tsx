@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#000000] text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0F1110] text-white`}
       >
         {children}
         <Toaster />
