@@ -1209,17 +1209,17 @@ function Footer() {
           <div className="footer-col">
             <span className="footer-col-title">Services</span>
             <ul>
-              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Maintenance</button></li>
-              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Day Porting</button></li>
-              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Construction</button></li>
+              <li><a href="/services/maintenance">Maintenance</a></li>
+              <li><a href="/services/day-porting">Day Porting</a></li>
+              <li><a href="/services/construction">Construction</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <span className="footer-col-title">Company</span>
             <ul>
-              <li><button onClick={() => document.getElementById('performance')?.scrollIntoView({ behavior: 'smooth' })}>Performance</button></li>
-              <li><button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>Contact</button></li>
-              <li><a href="#">Compliance</a></li>
+              <li><a href="/company/performance">Performance</a></li>
+              <li><a href="/company/contact">Contact</a></li>
+              <li><a href="/company/compliance">Compliance</a></li>
             </ul>
           </div>
           <div className="footer-col">

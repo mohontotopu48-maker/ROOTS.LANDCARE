@@ -399,16 +399,16 @@
 
 .footer-col a,
 .footer-col button {
-  color: #A1A1AA;
+  color: #4B5563;
   text-decoration: none;
   font-size: 14px;
   font-weight: 400;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease-in-out;
 }
 
 .footer-col a:hover,
 .footer-col button:hover {
-  color: #FFFFFF;
+  color: #00A870;
 }
 
 /* Newsletter Column */
