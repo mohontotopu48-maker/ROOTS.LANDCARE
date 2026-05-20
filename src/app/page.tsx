@@ -1130,136 +1130,149 @@ function RootsAssetAI() {
 }
 
 /* ══════════════════════════════════════════════
-   SECTION 5: FOOTER — Brand + Links + Newsletter + NXLBYLDR Utility Bar
+   SECTION 5: FOOTER — Deep Charcoal Midnight Blue
    ══════════════════════════════════════════════ */
 function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const { toast } = useToast()
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (newsletterEmail) {
-      setSubscribed(true)
-      setNewsletterEmail('')
-      toast({
-        title: 'Subscribed',
-        description: 'You\'ll receive seasonal asset management intel.',
+    if (!newsletterEmail) return
+
+    setSubmitting(true)
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail }),
       })
+      const data = await res.json()
+
+      if (res.ok) {
+        setSubscribed(true)
+        setNewsletterEmail('')
+        toast({
+          title: 'Subscribed',
+          description: "You'll receive seasonal asset management intel.",
+        })
+      } else {
+        toast({
+          title: 'Error',
+          description: data.error || 'Something went wrong.',
+          variant: 'destructive',
+        })
+      }
+    } catch {
+      toast({
+        title: 'Error',
+        description: 'Network error. Please try again.',
+        variant: 'destructive',
+      })
+    } finally {
+      setSubmitting(false)
     }
   }
 
   return (
-    <footer className="bg-white border-t border-black/[0.04]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <footer className="roots-footer">
+      <div className="footer-container">
 
-        {/* ─── Main Footer Grid ─── */}
-        <div className="py-16 lg:py-20 flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-16">
-
-          {/* Brand Column */}
-          <div className="footer-brand-col space-y-5 max-w-xs">
-            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2">
-              <RootsLogo className="h-5 w-auto text-[#00875A]" />
-              <span className="text-[15px] font-bold tracking-[0.18em] text-[#1D1D1F]">
-                ROOTS<span className="text-[#00875A]">.</span>LANDCARE
-              </span>
-            </button>
-            <p className="text-sm text-[#1D1D1F] font-medium">Andres</p>
-            <div className="space-y-2.5">
-              <a href="tel:7147239477" className="flex items-center gap-2 text-sm text-[#6E6E73] hover:text-[#00875A] transition-colors">
-                <Phone className="w-3.5 h-3.5" />
-                (714) 723-9477
-              </a>
-              <a href="mailto:info@rootslandcare.com" className="flex items-center gap-2 text-sm text-[#6E6E73] hover:text-[#00875A] transition-colors">
-                <Mail className="w-3.5 h-3.5" />
-                info@rootslandcare.com
-              </a>
-              <div className="flex items-center gap-2 pt-1">
-                <Shield className="w-3 h-3 text-[#6E6E73]/50" />
-                <span className="text-[9px] tracking-[0.15em] uppercase text-[#6E6E73]/50 font-medium">CA LIC. #984427</span>
-              </div>
-            </div>
+        {/* Brand Column */}
+        <div className="footer-brand-col">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5 group">
+            <RootsLogo className="h-6 w-auto text-[#00A870]" />
+            <span className="logo-text-light">
+              ROOTS<span className="accent-dot">.</span>LANDCARE
+            </span>
+          </button>
+          <p className="brand-contact-name">Andres</p>
+          <div className="brand-meta">
+            <a href="tel:7147239477" className="meta-link">
+              <Phone className="w-3.5 h-3.5" />
+              (714) 723-9477
+            </a>
+            <a href="mailto:info@rootslandcare.com" className="meta-link">
+              <Mail className="w-3.5 h-3.5" />
+              info@rootslandcare.com
+            </a>
           </div>
+          <p className="lic-number">CA LIC. #984427</p>
+        </div>
 
-          {/* Links Grid */}
-          <div className="footer-links-grid flex flex-col sm:flex-row gap-10 sm:gap-16">
-            <div className="footer-col space-y-4">
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#6E6E73] font-semibold">Services</span>
-              <ul className="space-y-3 list-none p-0 m-0">
-                <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Maintenance</button></li>
-                <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Day Porting</button></li>
-                <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Construction</button></li>
-              </ul>
-            </div>
-            <div className="footer-col space-y-4">
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#6E6E73] font-semibold">Company</span>
-              <ul className="space-y-3 list-none p-0 m-0">
-                <li><button onClick={() => document.getElementById('performance')?.scrollIntoView({ behavior: 'smooth' })} className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Performance</button></li>
-                <li><button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Contact</button></li>
-                <li><a href="#" className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Compliance</a></li>
-              </ul>
-            </div>
-            <div className="footer-col space-y-4">
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#6E6E73] font-semibold">Legal</span>
-              <ul className="space-y-3 list-none p-0 m-0">
-                <li><a href="#" className="text-sm text-[#6E6E73]/60 hover:text-[#1D1D1F] transition-colors">Privacy Policy</a></li>
-              </ul>
-            </div>
+        {/* Links Grid */}
+        <div className="footer-links-grid">
+          <div className="footer-col">
+            <span className="footer-col-title">Services</span>
+            <ul>
+              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Maintenance</button></li>
+              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Day Porting</button></li>
+              <li><button onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>Construction</button></li>
+            </ul>
           </div>
-
-          {/* Newsletter Column */}
-          <div className="footer-newsletter-col space-y-4 max-w-xs w-full lg:w-auto">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-[#6E6E73] font-semibold">Seasonal Intel</span>
-            <p className="text-sm text-[#6E6E73]/60 leading-relaxed">
-              Subscribe for Seasonal Asset Management Intel.
-            </p>
-            {subscribed ? (
-              <div className="flex items-center gap-2 text-[#00875A] text-sm">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Subscribed</span>
-              </div>
-            ) : (
-              <form onSubmit={handleNewsletter} className="intel-form flex gap-2">
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="intel-input flex-1 h-10 bg-[#F5F5F7] border border-black/[0.04] rounded-lg px-3 text-xs text-[#1D1D1F] placeholder:text-black/[0.15] focus:outline-none focus:border-[#00875A]/30 focus:ring-1 focus:ring-[#00875A]/10 transition-all"
-                />
-                <button
-                  type="submit"
-                  className="intel-btn shrink-0 bg-[#00875A] hover:bg-[#00734D] text-white rounded-lg h-10 w-10 flex items-center justify-center shadow-sm transition-all"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="M12 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </form>
-            )}
+          <div className="footer-col">
+            <span className="footer-col-title">Company</span>
+            <ul>
+              <li><button onClick={() => document.getElementById('performance')?.scrollIntoView({ behavior: 'smooth' })}>Performance</button></li>
+              <li><button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>Contact</button></li>
+              <li><a href="#">Compliance</a></li>
+            </ul>
+          </div>
+          <div className="footer-col">
+            <span className="footer-col-title">Legal</span>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
           </div>
         </div>
+
+        {/* Newsletter Column */}
+        <div className="footer-newsletter-col">
+          <span className="footer-col-title">Seasonal Intel</span>
+          <p className="newsletter-desc">
+            Subscribe for Seasonal Asset Management Intel.
+          </p>
+          {subscribed ? (
+            <div className="flex items-center gap-2 text-[#00A870] text-sm">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Subscribed</span>
+            </div>
+          ) : (
+            <form onSubmit={handleNewsletter} className="intel-form">
+              <input
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="you@company.com"
+                className="intel-input"
+                disabled={submitting}
+              />
+              <button
+                type="submit"
+                className="intel-btn"
+                disabled={submitting}
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
+        </div>
+
       </div>
 
-      {/* ─── Utility Bar — NXLBYLDR Monogram ─── */}
-      <div className="utility-bar-light">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            {/* NXLBYLDR Monogram */}
-            <span className="nxl-monogram inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#1D1D1F] text-white text-[10px] font-bold tracking-tight">
-              N
-            </span>
-            <p className="copyright-text text-[9px] tracking-[0.1em] text-[#6E6E73]/40 leading-relaxed">
-              © 2026 Roots Landcare. All rights reserved. | CA LIC. #984427 | Powered by <a href="#" className="hover:text-[#6E6E73] transition-colors">NXLBYLDR CRM</a> | managed by <a href="#" className="hover:text-[#6E6E73] transition-colors">VSUALdigitalmedia.com</a>
+      {/* ─── Utility Bar ─── */}
+      <div className="footer-utility-bar">
+        <div className="utility-container">
+          <div className="utility-left">
+            <span className="nxl-monogram">N</span>
+            <p className="copyright-text">
+              © 2026 Roots Landcare. All rights reserved. | CA LIC. #984427 | Powered by <a href="#">NXLBYLDR CRM</a> | managed by <a href="#">VSUALdigitalmedia.com</a>
             </p>
           </div>
-          <div className="utility-right">
-            <span className="tagline text-[9px] tracking-[0.1em] text-[#6E6E73]/25 italic">
-              Great businesses start at the curb.
-            </span>
-          </div>
+          <span className="tagline">Great businesses start at the curb.</span>
         </div>
       </div>
     </footer>
