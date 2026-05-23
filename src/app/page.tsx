@@ -189,19 +189,19 @@ function Navigation() {
 
           {/* Center Nav Links — Desktop */}
           <nav className="hidden lg:flex items-center gap-1">
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            <a
+              href="/"
               className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
             >
               Home
-            </button>
+            </a>
 
-            <button
-              onClick={() => scrollToSection('performance')}
+            <a
+              href="/about"
               className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
             >
               About
-            </button>
+            </a>
 
             {/* Services — Mega Dropdown Trigger */}
             <div
@@ -268,19 +268,19 @@ function Navigation() {
               </div>
             </div>
 
-            <button
-              onClick={() => scrollToSection('performance')}
+            <a
+              href="/portfolios"
               className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
             >
               Portfolios
-            </button>
+            </a>
 
-            <button
-              onClick={() => scrollToSection('contact')}
+            <a
+              href="/contact"
               className="nav-item px-4 py-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-black/[0.03] transition-all"
             >
               Contact
-            </button>
+            </a>
           </nav>
 
           {/* Right Actions */}
@@ -290,11 +290,10 @@ function Navigation() {
               <span className="hidden xl:inline">(714) 723-9477</span>
             </a>
             <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
+              href="/contact"
               className="hidden md:inline-flex rounded-full bg-[#00875A] px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#00704a] transition-all hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00875A]"
             >
-              Book a Consultation
+              Request Asset Evaluation
             </a>
 
             {/* Mobile Toggle */}
@@ -325,12 +324,12 @@ function Navigation() {
               transition={{ delay: 0.1 }}
               className="flex flex-col gap-1"
             >
-              <button onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setMobileOpen(false) }} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+              <a href="/" onClick={() => setMobileOpen(false)} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3 block">
                 Home
-              </button>
-              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+              </a>
+              <a href="/about" onClick={() => setMobileOpen(false)} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3 block">
                 About
-              </button>
+              </a>
 
               {/* Services — Accordion */}
               <div>
@@ -372,25 +371,24 @@ function Navigation() {
                 </AnimatePresence>
               </div>
 
-              <button onClick={() => scrollToSection('performance')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+              <a href="/portfolios" onClick={() => setMobileOpen(false)} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3 block">
                 Portfolios
-              </button>
-              <button onClick={() => scrollToSection('contact')} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3">
+              </a>
+              <a href="/contact" onClick={() => setMobileOpen(false)} className="text-left text-2xl font-light tracking-wide text-[#1D1D1F] py-3 block">
                 Contact
-              </button>
+              </a>
 
               <div className="w-12 h-[1px] bg-black/[0.06] my-4" />
               <a
-                href="#contact"
-                onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
+                href="/contact"
                 className="inline-flex justify-center rounded-full bg-[#00875A] px-8 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#00704a] transition-all"
               >
-                Book a Consultation
+                Request Asset Evaluation
               </a>
-              <div className="flex items-center gap-3 mt-6 text-[#6E6E73] text-sm">
+              <a href="tel:7147239477" className="flex items-center gap-3 mt-6 text-[#6E6E73] text-sm hover:text-[#1D1D1F] transition-colors">
                 <Phone className="w-4 h-4" />
                 <span>(714) 723-9477</span>
-              </div>
+              </a>
             </motion.div>
           </motion.div>
         )}
@@ -465,13 +463,14 @@ function HeroSection() {
             transition={{ duration: 0.7, delay: 1.1 }}
             className="mt-10 flex flex-col sm:flex-row items-start gap-4"
           >
-            <Button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-[#00875A] hover:bg-[#00734D] text-white text-sm font-semibold tracking-[0.08em] uppercase rounded-full px-8 h-14 shadow-sm hover:shadow-lg transition-all duration-300 group"
-            >
-              Book an Asset Review
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <a href="/contact">
+              <Button
+                className="bg-[#00875A] hover:bg-[#00734D] text-white text-sm font-semibold tracking-[0.08em] uppercase rounded-full px-8 h-14 shadow-sm hover:shadow-lg transition-all duration-300 group"
+              >
+                Request Asset Evaluation
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </a>
             <a href="tel:7147239477">
               <Button
                 variant="outline"
@@ -631,13 +630,13 @@ function ServicesSection() {
 
                 {/* CTA Link */}
                 <div className="mt-8 pt-5 border-t border-black/[0.04]">
-                  <button
-                    onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="flex items-center gap-2 text-[11px] tracking-[0.15em] uppercase font-semibold text-[#6E6E73] hover:text-[#00875A] transition-all duration-200 group-hover:gap-3"
+                  <a
+                    href="/contact"
+                    className="flex items-center gap-2 text-[11px] tracking-[0.15em] uppercase font-semibold text-[#6E6E73] hover:text-[#00875A] transition-all duration-200"
                   >
                     <span>Request Service</span>
                     <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1236,22 +1235,23 @@ function Footer() {
             <span className="footer-col-title">Services</span>
             <ul>
               <li><a href="/services/maintenance">Maintenance</a></li>
-              <li><a href="/services/day-porting">Day Porting</a></li>
+              <li><a href="/services/logistics">Logistics</a></li>
               <li><a href="/services/construction">Construction</a></li>
+              <li><a href="/services/compliance">Compliance</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <span className="footer-col-title">Company</span>
             <ul>
-              <li><a href="/company/performance">Performance</a></li>
-              <li><a href="/company/contact">Contact</a></li>
-              <li><a href="/company/compliance">Compliance</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/portfolios">Portfolios</a></li>
+              <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div className="footer-col">
             <span className="footer-col-title">Legal</span>
             <ul>
-              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="/about">Privacy Policy</a></li>
             </ul>
           </div>
         </div>
